@@ -46,5 +46,6 @@ urlpatterns = [
     path('gravitational-potential-api/', views.gravitational_potential_api, name='gravitational-potential-api'),
     path('orb-esc-api/', views.orb_esc_api, name='orb-esc-api'),
     path('time-period-shm-api/', views.time_period_shm_api, name='time-period-shm-api'),
-    path('gyration-api/', views.gyration_api, name='gyration-api')
+    path('gyration-api/', views.gyration_api, name='gyration-api'),
+    path('doppler-effect-api/', views.doppler_effect_api, name='doppler-effect-api'),
 ]
