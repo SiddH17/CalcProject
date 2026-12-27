@@ -17,6 +17,7 @@ urlpatterns = [
     path('gravitation/', views.gravitation, name='gravitation'),
     path('shm/', views.shm, name='shm'),
     path('rotational/', views.rotational_motion, name='rotational'),
+    path('sound-wave/', views.sound_wave, name='sound-wave'),
     
     # API paths
     path('equations_of_motion_api/', views.equations_of_motion_api, name='equations_of_motion_api'),

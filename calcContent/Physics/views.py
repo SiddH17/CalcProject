@@ -62,6 +62,9 @@ def shm(request):
 def rotational_motion(request):
     return render(request, 'rotational.html')
 
+def sound_wave(request):
+    return render(request, 'soundWaves.html')
+
 # APIs
 #Kinematics API views
 def equations_of_motion_api(request):
