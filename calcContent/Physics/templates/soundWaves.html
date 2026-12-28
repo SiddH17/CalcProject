@@ -1,4 +1,6 @@
 {% extends "physics.html" %}
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,11 +28,12 @@
             <!-- Moving away or towards the source -->
             <div id="dopplerDirection" style="display: none;">
                 <h4>Is the source moving towards or away from the observer?</h4>
-                <select name="dopplerDirectionDropdown" id="dopplerDirectionDropdown">
+                <select name="dopplerDirectionDropdown" id="dopplerDirectionDropdown" class="form-select">
                     <option value="select">--Select--</option>
                     <option value="towards" id="towardsDirection">Towards</option>
                     <option value="away" id="awayDirection">Away</option>
                 </select>
+                <br>
             </div>
 
             <!-- Select the medium (to be needed for later) -->
@@ -43,20 +46,20 @@
             </select> -->
 
             <div id="dopplerDiv" style="display: none;">
-                <h4>Calculate <span class="result_label"></span>:</h4>
+                <h4>Calculate <span class="result_label"></span> (Speed of sound is 343 m/s):</h4>
 
                 <div class="gridbox">
-                    <label for="vSourceLabel" id="vSourceLabel" class="form-control">Velocity at Source:
-                        <input type="number" name="vSourceLabel">
+                    <label for="vSourceLabel" id="vSourceLabel">Velocity at Source:
+                        <input type="number" name="vSourceLabel" class="form-control">
                     </label>
-                    <label for="vObservedLabel" id="vObservedLabel" class="form-control">Observer Velocity:
-                        <input type="number" name="vObservedLabel">
+                    <label for="vObservedLabel" id="vObservedLabel">Observer Velocity:
+                        <input type="number" name="vObservedLabel" class="form-control">
                     </label>
-                    <label for="fSourceLabel" id="fSourceLabel" class="form-control">Frequency at Source:
-                        <input type="number" name="fSourceLabel">
+                    <label for="fSourceLabel" id="fSourceLabel">Frequency at Source:
+                        <input type="number" name="fSourceLabel" class="form-control">
                     </label>
-                    <label for="fObservedLabel" id="fObservedLabel" class="form-control"> Observed Frequency:
-                        <input type="number" name="fObservedLabel">
+                    <label for="fObservedLabel" id="fObservedLabel"> Observed Frequency:
+                        <input type="number" name="fObservedLabel" class="form-control">
                     </label>
                 </div>
                 <br>
@@ -75,19 +78,17 @@
 
             $(document).ready(function()    {
                 //Handling the dropdown value change interaction
-                $('#dopplerSubmit').change(function()   {
+                $('#dopplerDropdown').change(function()   {
                     var dopplerVal = $('#dopplerDropdown').val();
-                    $('.result_label').val(dopplerVal);
-
-                    console.log("ell, atleast the change function is working....");
+                    $('.result_label').text(dopplerVal);
+                    clearInputFields();
 
                     if(dopplerVal == 'select')  {
-                        $('#dopplerDirectionDropdown').hide();
+                        $('#dopplerDirection').hide();
                         $('#dopplerDiv').hide();
                     }
                     else    {
-                        console.log("Inside the else condition");
-                        $('#dopplerDirectionDropdown').show();
+                        $('#dopplerDirection').show();
                         $('#dopplerDiv').show();
                         $('#fSourceLabel').show();
                         $('#fObservedLabel').show();
@@ -95,11 +96,11 @@
                         $('#vObservedLabel').show();
 
                         if(dopplerVal == 'observed-frequency')  {
-                            $('#dopplerDirectionDropdown').hide();
+                            $('#dopplerDirection').hide();
                             $('#fObservedLabel').hide();
                         }
                         else if(dopplerVal == 'source-frequency')   {
-                            $('#dopplerDirectionDropdown').hide();
+                            $('#dopplerDirection').hide();
                             $('#fSourceLabel').hide();
                         }
                         else if(dopplerVal == 'observed-velocity')  {
@@ -122,7 +123,8 @@
                         data[name] = value;
                     });
                     data['select_value'] = $('#dopplerDropdown').val();
-                    data['direction'] = $('#dopplerDirection').val();
+                    data['direction'] = $('#dopplerDirectionDropdown').val();
+                    data['csrfmiddlewaretoken'] = '{{ csrf_token }}';
                     console.log(data, "This is the data I'm getting");
 
                     $.ajax({

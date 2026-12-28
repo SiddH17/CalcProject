@@ -883,15 +883,15 @@ def doppler_effect_api(request):
     result = None
 
     if select_value == 'observed-frequency':
-        result = fo*((v+vo)/(v+vs))
+        result = fs*((v+vo)/(v-vs))
     elif select_value == 'source-frequency':
-        result = fs*((v-vs)/(v+vo))
+        result = fo*((v-vs)/(v+vo))
     elif select_value == 'source-velocity':
         if direction == 'towards':
             result = v - (fs*(v+vo)/fo)
         elif direction == 'away':
             result = ((fs*(v+vo))/fo) - v
-    elif select_value == 'observer-velocity':
+    elif select_value == 'observed-velocity':
         if direction == 'towards':
             result = (fo*(v-vs)/fs) - v
         elif direction == 'away':
